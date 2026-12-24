@@ -64,6 +64,9 @@ img{display:block;max-width:100%}a{color:inherit}button{font:inherit;color:inher
 .t.t{text-decoration:none;background:var(--line) no-repeat 0 calc(50% + 15px)/100% 1.5px;transition:background-size .45s var(--ease),opacity .3s,color .3s}.t.tab{background-size:0 1.5px}.t.tab[aria-pressed=true]{background-size:100% 1.5px}
 .pr button h4{width:fit-content;background:var(--line) no-repeat 0 100%/0 1.5px;transition:background-size .45s var(--ease)}.pr button:hover h4,.pr button:focus-visible h4{text-decoration:none;background-size:100% 1.5px}
 @media(max-width:759px){.bar::after{height:28px}section.open{padding-top:calc(75px + min(65.4vw,340px))}.open .lead img{top:106px}}
+/* The elephant is a way into her own print. The button lies exactly where the full photograph would */
+.see{position:absolute;left:-1%;top:106px;height:min(65.4vw,340px);aspect-ratio:2000/1348;border-radius:2px;-webkit-tap-highlight-color:transparent}.see:focus-visible{outline-offset:-4px}
+@media(min-width:760px){.see{left:-4.23%;top:16.3%;width:53.85%;height:62.6%;aspect-ratio:auto}.oc{pointer-events:none}.open:has(.see:hover) .oc,.open:has(.see:focus-visible) .oc{color:var(--paper);background-size:100% 1.5px}.open .oc{padding-bottom:5px;background:var(--line) no-repeat 0 100%/0 1.5px;transition:background-size .45s var(--ease),color .3s}}
 /* She floats, barely */
 .mo .lead picture{position:absolute;inset:0;animation:float 6.5s ease-in-out infinite alternate}@keyframes float{from{transform:translateY(5px) rotate(.35deg)}to{transform:translateY(-6px) rotate(-.35deg)}}
 </style>
@@ -85,6 +88,7 @@ img{display:block;max-width:100%}a{color:inherit}button{font:inherit;color:inher
 <section class="open">
 <div class="lead" id="lead">
 <picture><source media="(max-width:759px)" srcset="img/open-tall.webp"><img fetchpriority="high" src="img/open-wide.webp" srcset="s/open-wide.webp 1500w,img/open-wide.webp 2600w" sizes="100vw" alt="Black and white photograph: an elephant facing the camera, ears spread, its trunk curving down out of the light"></picture>
+<button type="button" class="see" id="see" data-k="elephant" aria-label="Elephant. See this print, its frames and sizes"></button>
 </div>
 <div class="ot"><h1>Wildlife photographs, printed to hang</h1><p>I photograph these animals myself, out of love, in their natural habitats. Always humane, with preservation in mind.</p><div class="go"><a class="cta" href="#book">See the book</a><a class="t" href="#prints">Shop prints</a></div></div>
 <p class="ash oc">Elephant</p>
@@ -300,18 +304,18 @@ const lay=()=>{const S=$('stage'),a=cur.a,sm=innerWidth<900,p=sm?16:56,b=fin?Mat
 const sharp=x=>{const im=new Image;im.src=`img/${x.k}.webp`;im.decode().then(()=>{if(cur===x)$('vi').src=im.src}).catch(()=>{})};
 const soon=k=>{const im=new Image;im.src=`s/${k}.webp`;return Promise.race([im.decode().catch(()=>{}),new Promise(r=>setTimeout(r,900))])};
 const show=x=>{cur=x;$('vi').src=`s/${x.k}.webp`;$('vi').style.objectPosition=x.f||'';$('vi').alt='Black and white photograph: '+x.n;$('vn').textContent=x.n;$('vs').textContent={square:'Square',wide:'Wide',tall:'Tall',pano:'Panoramic'}[x.s]+' panel';$('note').textContent='Exact sizes and prices are still to come.';opts();lay();sharp(x);[1,-1].forEach(d=>soon(set[(set.indexOf(x)+d+set.length)%set.length].k))};
-const home=()=>{const e=from.closest('#grid')?(cur.k==='lion'&&$('clone').style.visibility==='inherit'?$('clone'):$('grid').querySelector(`button[data-k="${cur.k}"] img`)):$('list').querySelector(`[data-k="${cur.k}"] img`);if(!e)return;const r=e.getBoundingClientRect();return r.width&&r.bottom>0&&r.top<innerHeight?{e,r}:undefined};
+const home=()=>{if(from===$('see')){if(cur.k!=='elephant')return;const r=from.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight?{e:$('lead').querySelector('picture'),r,soft:true}:undefined}const e=from.closest('#grid')?(cur.k==='lion'&&$('clone').style.visibility==='inherit'?$('clone'):$('grid').querySelector(`button[data-k="${cur.k}"] img`)):$('list').querySelector(`[data-k="${cur.k}"] img`);if(!e)return;const r=e.getBoundingClientRect();return r.width&&r.bottom>0&&r.top<innerHeight?{e,r}:undefined};
 /* The wall's tight crop opens out into the full photograph, and closes back to it */
 const box=r=>{const f=$('stage').getBoundingClientRect();return{left:r.left-f.left,top:r.top-f.top,width:r.width,height:r.height}},seat=()=>({left:fr.style.left,top:fr.style.top,width:fr.style.width,height:fr.style.height});
 const open=async(k,el)=>{if(busy||v.open)return;busy=true;from=el;set=el.closest('#list')?[...$('list').children].map(b=>by[b.dataset.k]):W;fin=0;await soon(k);v.showModal();root.style.overflow='hidden';show(by[k]);const h=home();
- if(still){busy=false;return}if(h)h.e.style.opacity=0;const R=seat();
- G.timeline({onComplete(){busy=false;if(h)h.e.style.opacity='';lay()}}).fromTo('#v .bg',{opacity:0},{opacity:1,duration:.5,ease:'power2.out'},0).fromTo(fr,h?box(h.r):{opacity:0},{...R,opacity:1,duration:.9,ease:'expo.inOut'},0).fromTo('#side,#vx',{opacity:0},{opacity:1,duration:.45,clearProps:'opacity'},.6)};
+ if(still){busy=false;return}if(h&&!h.soft)h.e.style.opacity=0;const R=seat();
+ (h?.soft?t=>t.to(h.e,{opacity:0,duration:.3},0).fromTo('#vi',{opacity:0},{opacity:1,duration:.35,clearProps:'opacity'},0):t=>t)(G.timeline({onComplete(){busy=false;if(h)h.e.style.opacity='';lay()}})).fromTo('#v .bg',{opacity:0},{opacity:1,duration:.5,ease:'power2.out'},0).fromTo(fr,h?box(h.r):{opacity:0},{...R,opacity:1,duration:.9,ease:'expo.inOut'},0).fromTo('#side,#vx',{opacity:0},{opacity:1,duration:.45,clearProps:'opacity'},.6)};
 const shut=()=>{if(busy||!v.open)return;const done=()=>{v.close();root.style.overflow='';G&&(G.set('#v .bg,#side,#vx,.grab',{clearProps:'all'}),G.set(fr,{clearProps:'transform,opacity'}));fr.style.transform=fr.style.opacity='';busy=false};
  if(still)return done();busy=true;const h=home();if(h)h.e.style.opacity=0;$('stage').classList.remove('lit');
- G.timeline({onComplete(){if(h)h.e.style.opacity='';fin=0;done()}}).to('#side,#vx,.grab',{opacity:0,duration:.2},0).to(fr,h?{...box(h.r),x:0,y:0,scale:1,padding:0,borderWidth:0,duration:.6,ease:'expo.inOut'}:{y:'+=140',opacity:0,duration:.35},0).to('#v .bg',{opacity:0,duration:.4},h?.15:.05)};
+ (h?.soft?t=>t.to(h.e,{opacity:1,duration:.3},.4).to(fr,{opacity:0,duration:.28},.36):t=>t)(G.timeline({onComplete(){if(h)h.e.style.opacity='';fin=0;done()}})).to('#side,#vx,.grab',{opacity:0,duration:.2},0).to(fr,h?{...box(h.r),x:0,y:0,scale:1,padding:0,borderWidth:0,duration:.6,ease:'expo.inOut'}:{y:'+=140',opacity:0,duration:.35},0).to('#v .bg',{opacity:0,duration:.4},h?.15:.05)};
 const step=d=>{if(busy)return;const n=set[(set.indexOf(cur)+d+set.length)%set.length];if(still)return show(n);busy=true;
  G.to(fr,{x:'-='+40*d,opacity:0,duration:.18,ease:'power2.in',onComplete(){const im=new Image,go=()=>{show(n);G.fromTo(fr,{x:40*d,opacity:0},{x:0,opacity:1,duration:.45,ease:'power3.out',clearProps:'transform,opacity',onComplete(){busy=false}})};im.src=`s/${n.k}.webp`;im.decode().then(go,go)}})};
-for(const i of['grid','list'])$(i).addEventListener('click',e=>{const b=e.target.closest('[data-k]');b&&open(b.dataset.k,b)});
+for(const i of['grid','list','lead'])$(i).addEventListener('click',e=>{const b=e.target.closest('[data-k]');b&&open(b.dataset.k,b)});
 $('vx').onclick=shut;v.oncancel=e=>{e.preventDefault();shut()};$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 v.onkeydown=e=>{e.key==='ArrowRight'&&step(1);e.key==='ArrowLeft'&&step(-1)};
 $('fin').onclick=e=>{const b=e.target.closest('button');if(b&&!busy){fin=+b.dataset.j;opts();lay();$('fin').children[fin].focus()}};$('siz').onclick=e=>{const b=e.target.closest('button');if(b){siz=+b.dataset.j;opts();$('siz').children[siz].focus()}};
