@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lisa Hawke Photography</title>
-<meta name="claude:search" content="Home page of an online shop for black and white wildlife photographs, on a black gallery background. An elephant comes out of the dark, a hardcover coffee table book is the main product, a wall of twenty five prints assembles as you scroll, and tapping any print opens it full screen to choose a frame and size and add it to a cart. Also called a photography portfolio, print store or gallery site.">
+<meta name="claude:search" content="Home page of an online shop for black and white wildlife photographs, on a black gallery background with a purple and orange dusk in the header, menu and footer. An elephant comes out of the dark, a hardcover coffee table book is the main product, a wall of twenty five prints assembles as you scroll, and tapping any print opens it full screen to choose a frame and size and add it to a cart. Also called a photography portfolio, print store or gallery site.">
 <link rel="icon" href="img/lh-mark-foil.svg">
 <link rel="preload" as="image" media="(max-width:759px)" href="img/open-tall.webp">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/newsreader-latin.woff2">
@@ -51,6 +51,22 @@ img{display:block;max-width:100%}a{color:inherit}button{font:inherit;color:inher
 <div style="display:flex;gap:12px;flex:none"><button type="button" id="cartopen">Cart<span id="count"></span></button><button type="button" class="mb" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span><i></i><i></i></span></button></div>
 </header>
 
+<style>
+/* Dusk lives in the site, never in the photographs: the header is a low horizon, the open menu and the end of the page are the whole sky */
+:root{--ember:#E07B41}
+.bar{background:radial-gradient(58% 105% at 66% 112%,rgba(224,112,50,.78),rgba(176,66,62,.4) 46%,transparent 78%),linear-gradient(#090909,#130d23 34%,#33183f 74%,#5f2749)}
+.bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:38px;background:radial-gradient(58% 71px at 66% 8px,rgba(224,112,50,.78),rgba(176,66,62,.4) 46%,transparent 78%),#5f2749;-webkit-mask-image:linear-gradient(#000,rgba(0,0,0,.42) 30%,rgba(0,0,0,.12) 64%,transparent);mask-image:linear-gradient(#000,rgba(0,0,0,.42) 30%,rgba(0,0,0,.12) 64%,transparent);opacity:0;transition:opacity .5s;pointer-events:none}.top .bar::after{opacity:1}
+.bar:has(nav.on){background:linear-gradient(#090909,#0f0b1a)}.bar:has(nav.on)::after{opacity:0}
+@media(max-width:899px){.bar nav{background:radial-gradient(90% 34% at 62% 100%,rgba(255,164,84,.75),rgba(224,104,48,.4) 48%,transparent),linear-gradient(#0f0b1a,#1d1233 34%,#43204d 60%,#87324a 80%,#b9502c)}}
+.pull::before{content:"";position:absolute;left:50%;top:50%;width:300px;height:112px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(224,112,50,.7),rgba(130,48,78,.45) 52%,transparent)}
+/* Every underline is the same strip of dusk. On tabs and print names it draws itself in */
+:root{--line:linear-gradient(90deg,#8E4C9E,#D2506E 48%,#F0924C)}
+.t.t{text-decoration:none;background:var(--line) no-repeat 0 calc(50% + 15px)/100% 1.5px;transition:background-size .45s var(--ease),opacity .3s,color .3s}.t.tab{background-size:0 1.5px}.t.tab[aria-pressed=true]{background-size:100% 1.5px}
+.pr button h4{width:fit-content;background:var(--line) no-repeat 0 100%/0 1.5px;transition:background-size .45s var(--ease)}.pr button:hover h4,.pr button:focus-visible h4{text-decoration:none;background-size:100% 1.5px}
+@media(max-width:759px){.bar::after{height:28px}section.open{padding-top:calc(75px + min(65.4vw,340px))}.open .lead img{top:106px}}
+/* She floats, barely */
+.mo .lead picture{position:absolute;inset:0;animation:float 6.5s ease-in-out infinite alternate}@keyframes float{from{transform:translateY(5px) rotate(.35deg)}to{transform:translateY(-6px) rotate(-.35deg)}}
+</style>
 <div class="pull" id="pull" aria-hidden="true"><div class="coin"><img src="img/lh-mark-paper.svg" alt=""><img src="img/lh-mark-paper.svg" alt=""></div></div>
 <main id="top">
 <style>
@@ -123,7 +139,7 @@ img{display:block;max-width:100%}a{color:inherit}button{font:inherit;color:inher
 <style>
 .tabs{display:flex;flex-wrap:wrap;gap:0 32px;margin-top:24px}
 .pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 16px;align-items:end;margin-top:40px}.pr{grid-auto-flow:dense}.pr .wide,.pr .pano{grid-column:span 2}
-.pr button{display:block;text-align:left;width:100%}.pr img{width:100%;height:auto;border-radius:1px;box-shadow:0 0 0 1px rgba(255,255,255,.08)}.pr h4{margin-top:16px}.pr button:hover h4{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.pr button{display:block;text-align:left;width:100%}.pr img{width:100%;height:auto;border-radius:1px;box-shadow:0 0 0 1px rgba(255,255,255,.08)}.pr h4{margin-top:16px}
 @media(min-width:760px){.pr{grid-template-columns:repeat(12,minmax(0,1fr));gap:64px 24px;margin-top:64px}.pr>*{grid-column:span 4}.pr .wide{grid-column:span 6}.pr .pano{grid-column:span 12}.pr.all{grid-auto-flow:row}
 .pr.all :nth-child(1 of .c){grid-column:1/span 6}.pr.all :nth-child(2 of .c){grid-column:8/span 4}.pr.all :nth-child(3 of .c){grid-column:3/span 4}.pr.all :nth-child(4 of .c){grid-column:8/span 5}.pr.all :nth-child(5 of .c){grid-column:1/span 5}.pr.all :nth-child(6 of .c){grid-column:7/span 6}}
 </style>
@@ -155,9 +171,8 @@ img{display:block;max-width:100%}a{color:inherit}button{font:inherit;color:inher
 <div><h2>I’m Lisa Hawke</h2><p style="margin-top:32px;font-size:clamp(23px,2vw,27px);line-height:1.5;font-weight:300;text-wrap:pretty">I photograph wildlife, mostly in black and white. Take the color away and you go straight to the eyes.</p><p style="margin-top:24px;max-width:480px">I print the ones I’d hang in my own house. Ask me which animal I’d be and you’ll get a different answer every time.</p></div></div></section>
 </main>
 
-<style>footer{margin-top:clamp(72px,8vw,112px);border-top:1px solid var(--rule);padding-block:36px 24px}footer .lg{width:120px;height:auto;aspect-ratio:986/301}footer nav{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0 32px;margin-top:10px}footer nav a{white-space:nowrap}@media(min-width:900px){.ftop{display:flex;align-items:center;justify-content:space-between;gap:40px}footer .lg{width:136px}footer nav{display:flex;gap:0 36px;margin-top:0}}footer nav a{min-height:38px;display:flex;align-items:center;text-decoration:none}footer nav a:hover{opacity:.6}</style>
-<footer><div class="w"><div class="ftop"><img class="lg" src="img/lh-stack.svg" alt="Lisa Hawke Photography"><nav aria-label="Footer"><a href="#book">The book</a><a href="#prints">Prints</a><a href="#magnets">Magnets</a><a href="#calendar">Calendar</a><a href="#about">About Lisa</a></nav></div>
-<p class="ash" style="margin-top:22px;max-width:640px">Preview for Lisa. The photographs are scans of the pages in her book, so the original files will look better still. The words about her are placeholders until she writes her own. Names, sizes and prices still need her too, and checkout isn’t connected.</p></div></footer>
+<style>footer{margin-top:clamp(72px,8vw,112px);border-top:1px solid var(--rule);padding-block:36px 24px}footer .lg{width:120px;height:auto;aspect-ratio:986/301}footer nav{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:0 32px;margin-top:10px}footer nav a{white-space:nowrap}@media(min-width:900px){.ftop{display:flex;align-items:center;justify-content:space-between;gap:40px}footer .lg{width:136px}footer nav{display:flex;gap:0 36px;margin-top:0}}footer nav a{min-height:38px;display:flex;align-items:center;text-decoration:none}footer nav a:hover{opacity:.6}footer{padding-bottom:104px;background:radial-gradient(70% 62% at 66% 100%,rgba(240,136,64,.7),rgba(190,72,56,.34) 50%,transparent),linear-gradient(#090909 24%,#140e24 46%,#33183f 70%,#74304a 90%,#9c4238)}</style>
+<footer><div class="w"><div class="ftop"><img class="lg" src="img/lh-stack.svg" alt="Lisa Hawke Photography"><nav aria-label="Footer"><a href="#book">The book</a><a href="#prints">Prints</a><a href="#magnets">Magnets</a><a href="#calendar">Calendar</a><a href="#about">About Lisa</a></nav></div></div></footer>
 
 <style>
 dialog{border:0;padding:0;margin:0;color:var(--paper);background:none;max-width:none;max-height:none}dialog::backdrop{background:none}
@@ -260,6 +275,7 @@ V.addEventListener('mousedown',e=>{if(e.button)return;e.preventDefault();V.focus
 if(!calm)new IntersectionObserver((es,o)=>{if(!es.some(e=>e.isIntersecting)||!book)return;o.disconnect();setTimeout(()=>used||book.hint(),600)},{threshold:.7}).observe(V)}
 
 /* Menu */
+const top0=()=>root.classList.toggle('top',scrollY<24);top0();addEventListener('scroll',top0,{passive:true});
 const nav=$('nav'),menu=o=>{nav.classList.toggle('on',o);$('menu').setAttribute('aria-expanded',o);root.style.overflow=o?'hidden':''};
 $('menu').onclick=()=>menu(!nav.classList.contains('on'));nav.onclick=e=>e.target.closest('a')&&menu(false);addEventListener('keydown',e=>e.key==='Escape'&&menu(false));
 
@@ -267,7 +283,7 @@ $('menu').onclick=()=>menu(!nav.classList.contains('on'));nav.onclick=e=>e.targe
 let cart=[];try{cart=JSON.parse(localStorage.lisaCart||'[]')}catch{}
 const draw=()=>{try{localStorage.lisaCart=JSON.stringify(cart)}catch{}
  const n=cart.reduce((a,x)=>a+x.q,0);$('count').textContent=n?` (${n})`:'';
- $('items').innerHTML=cart.length?cart.map((x,i)=>`<div class="it"><img src="s/${x.k}.webp" alt=""><div><h4>${x.n}</h4><p class="ash">${x.d}</p><div class="q"><button type="button" data-i="${i}" data-s="-1" aria-label="One fewer ${x.n}">−</button><span>${x.q}</span><button type="button" data-i="${i}" data-s="1" aria-label="One more ${x.n}">+</button></div></div></div>`).join('')+'<p class="ash" style="border-top:1px solid var(--rule);padding-top:20px">Prices are still to come, and checkout isn’t connected in this preview.</p>':'<p>Nothing here yet. Open a photograph you like and add it.</p>'};
+ $('items').innerHTML=cart.length?cart.map((x,i)=>`<div class="it"><img src="s/${x.k}.webp" alt=""><div><h4>${x.n}</h4><p class="ash">${x.d}</p><div class="q"><button type="button" data-i="${i}" data-s="-1" aria-label="One fewer ${x.n}">−</button><span>${x.q}</span><button type="button" data-i="${i}" data-s="1" aria-label="One more ${x.n}">+</button></div></div></div>`).join('')+'<p class="ash" style="border-top:1px solid var(--rule);padding-top:20px">Prices are still to come, and checkout isn’t connected yet.</p>':'<p>Nothing here yet. Open a photograph you like and add it.</p>'};
 const add=(n,d,k)=>{const x=cart.find(x=>x.n===n&&x.d===d&&x.k===k);x?x.q++:cart.push({n,d,k,q:1});draw()};
 $('items').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,s=b.dataset.s;cart[i].q+=+s;if(cart[i].q<1)cart.splice(i,1);draw();($('items').querySelector(`[data-i="${i}"][data-s="${s}"]`)||$('cx')).focus()};
 $('cartopen').onclick=()=>{menu(false);$('c').showModal()};$('cx').onclick=()=>$('c').close();$('c').onclick=e=>e.target===$('c')&&$('c').close();
