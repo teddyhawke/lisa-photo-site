@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* A phone asking for the desktop site says it's a Mac but still has a small touch screen. Give it the desktop layout, zoomed out to fit */
+if(/Macintosh|X11; Linux/.test(navigator.userAgent)&&navigator.maxTouchPoints>1&&Math.min(screen.width,screen.height)<600)document.querySelector('meta[name=viewport]').content='width=1100'</script>
 <title>Lisa Hawke Photography</title>
 <meta name="claude:search" content="Home page of an online shop for black and white wildlife photographs, on a black gallery background with a purple and orange dusk in the header, menu and footer. An elephant comes out of the dark, a hardcover coffee table book is the main product, a wall of twenty five prints assembles as you scroll, and tapping any print opens it full screen to choose a frame and size and add it to a cart. Also called a photography portfolio, print store or gallery site.">
 <link rel="icon" href="img/lh-mark-foil.svg">
@@ -67,6 +69,7 @@ img{display:block;max-width:100%}a{color:inherit}button{font:inherit;color:inher
 /* The elephant is a way into her own print. The button lies exactly where the full photograph would */
 .see{position:absolute;left:-1%;top:106px;height:min(65.4vw,340px);aspect-ratio:2000/1348;border-radius:2px;-webkit-tap-highlight-color:transparent}.see:focus-visible{outline-offset:-4px}
 @media(min-width:760px){.see{left:-4.23%;top:16.3%;width:53.85%;height:62.6%;aspect-ratio:auto}.oc{pointer-events:none}.open:has(.see:hover) .oc,.open:has(.see:focus-visible) .oc{color:var(--paper);background-size:100% 1.5px}.open .oc{padding-bottom:5px;background:var(--line) no-repeat 0 100%/0 1.5px;transition:background-size .45s var(--ease),color .3s}}
+.zoomed *{touch-action:auto!important}
 /* She floats, barely */
 .mo .lead picture{position:absolute;inset:0;animation:float 6.5s ease-in-out infinite alternate}@keyframes float{from{transform:translateY(5px) rotate(.35deg)}to{transform:translateY(-6px) rotate(-.35deg)}}
 </style>
@@ -130,7 +133,7 @@ img{display:block;max-width:100%}a{color:inherit}button{font:inherit;color:inher
 .cue{display:none;position:absolute;right:-9px;bottom:-4px;width:44px;height:68px;place-items:center}.mo .cue{display:grid}
 .cue svg{width:20px;height:56px;fill:none;stroke:var(--paper);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;animation:cue 2.4s cubic-bezier(.45,0,.25,1) infinite}
 @keyframes cue{0%,100%{transform:translateY(-5px)}50%{transform:translateY(5px)}}
-.mo .track{height:calc(var(--sh,700px) + 190vh)}.mo .stick{position:sticky;top:var(--bar)}.mo .say .s1{display:block}.mo .tile:not([data-k=lion]),.mo .say .s2,.mo .hint{opacity:0}
+.mo .track{height:calc(var(--sh,700px) + 190vh)}.mo .stick{position:sticky;top:var(--pin,var(--bar))}.mo .say .s1{display:block}.mo .tile:not([data-k=lion]),.mo .say .s2,.mo .hint{opacity:0}
 @media(min-width:760px){.hd,.hint{width:min(100%,(100svh - 250px)*2 - 12px);min-width:min(100%,628px);margin-inline:auto}.wall{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));aspect-ratio:2/1;margin:-6px auto;width:min(100% + 12px,(100svh - 250px)*2);min-width:640px}.tile{padding:6px;grid-area:var(--d)}
 @media(hover:hover){.wall:hover .tile img{opacity:.45}.wall .tile:hover img,.tile:focus-visible img{opacity:1}}}
 </style>
@@ -234,7 +237,7 @@ list('Highlights');
 const start=(x,y,t)=>{if(sb?.on)g={x,y,trail:[[t,x]]}},move=(x,y,t)=>{if(!g)return false;const dx=x-g.x,dy=y-g.y;g.trail.push([t,x]);while(g.trail.length>2&&t-g.trail[0][0]>90)g.trail.shift();
  if(!g.lock){if(Math.hypot(dx,dy)<4)return false;if(Math.abs(dx)<Math.abs(dy)*.8){g=null;return false}g.lock=true;g.sx=x;sb.grab();used()}sb.pull(x-g.sx);return true},
 end=(x,y,t,tap)=>{if(!g)return false;const q=g;g=null;if(!q.lock){if(tap&&Math.hypot(x-q.x,y-q.y)<10){used();sb.over();return true}return false}const a=q.trail[0];sb.drop((x-a[1])/Math.max(8,t-a[0]));return true};
-S.addEventListener('touchstart',e=>{if(e.touches.length>1){if(g?.lock)sb.drop(0);g=null;return}const t=e.touches[0];start(t.clientX,t.clientY,e.timeStamp)},{passive:true});
+S.addEventListener('touchstart',e=>{if(e.touches.length>1||root.classList.contains('zoomed')){if(g?.lock)sb.drop(0);g=null;return}const t=e.touches[0];start(t.clientX,t.clientY,e.timeStamp)},{passive:true});
 S.addEventListener('touchmove',e=>{if(!e.cancelable&&!g?.lock){g=null;return}const t=e.touches[0];if(move(t.clientX,t.clientY,e.timeStamp)&&e.cancelable)e.preventDefault()},{passive:false});
 S.addEventListener('touchend',e=>{const t=e.changedTouches[0];if(end(t.clientX,t.clientY,e.timeStamp,true)&&e.cancelable)e.preventDefault()});S.addEventListener('touchcancel',e=>{const t=e.changedTouches[0];end(t.clientX,t.clientY,e.timeStamp,false)});
 S.addEventListener('mousedown',e=>{if(!e.button&&sb?.on){e.preventDefault();start(e.clientX,e.clientY,e.timeStamp)}});addEventListener('mousemove',e=>g&&move(e.clientX,e.clientY,e.timeStamp));addEventListener('mouseup',e=>end(e.clientX,e.clientY,e.timeStamp,true));
@@ -264,7 +267,7 @@ $('bp').onclick=()=>book?.turn(-1);$('bn').onclick=()=>book?.turn(1);V.onkeydown
 new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)&&self.PaperBook){o.disconnect();bind();let rz;addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(bind)})}},{rootMargin:'900px'}).observe(V);
 /* Any sideways movement anywhere in this section turns the page. Up and down still scrolls the site. */
 {let g=null,used=false;const Z=$('inside');
-const start=(x,y,t,on)=>{if(!book||on.closest('button'))return;used=true;g={x,y,trail:[[t,x]],on,b:pageBox()}};
+const start=(x,y,t,on)=>{if(!book||root.classList.contains('zoomed')||on.closest('button'))return;used=true;g={x,y,trail:[[t,x]],on,b:pageBox()}};
 const move=(x,y,t)=>{if(!g)return false;const dx=x-g.x,dy=y-g.y;g.trail.push([t,x]);while(g.trail.length>2&&t-g.trail[0][0]>90)g.trail.shift();
  if(!g.lock){if(Math.hypot(dx,dy)<4)return false;if(Math.abs(dx)<Math.abs(dy)*.6){g=null;return false}g.lock=dx<0?1:-1;g.sx=x;g.leaf=book.grab(g.lock,Math.max(0,Math.min(g.b.height,g.y-g.b.top)))}
  if(g.leaf)book.pull(g.leaf,x-g.sx,dy);return true};
@@ -279,6 +282,7 @@ V.addEventListener('mousedown',e=>{if(e.button)return;e.preventDefault();V.focus
 if(!calm)new IntersectionObserver((es,o)=>{if(!es.some(e=>e.isIntersecting)||!book)return;o.disconnect();setTimeout(()=>used||book.hint(),600)},{threshold:.7}).observe(V)}
 
 /* Menu */
+const vv=window.visualViewport,zoomed=()=>!!vv&&vv.width<root.clientWidth-4;vv&&vv.addEventListener('resize',()=>root.classList.toggle('zoomed',zoomed()));
 const top0=()=>root.classList.toggle('top',scrollY<24);top0();addEventListener('scroll',top0,{passive:true});
 const nav=$('nav'),menu=o=>{nav.classList.toggle('on',o);$('menu').setAttribute('aria-expanded',o);root.style.overflow=o?'hidden':''};
 $('menu').onclick=()=>menu(!nav.classList.contains('on'));nav.onclick=e=>e.target.closest('a')&&menu(false);addEventListener('keydown',e=>e.key==='Escape'&&menu(false));
@@ -322,7 +326,7 @@ $('fin').onclick=e=>{const b=e.target.closest('button');if(b&&!busy){fin=+b.data
 $('add').onclick=()=>{add(cur.n,FIN[fin]+', '+SIZ[siz].toLowerCase(),cur.k);$('note').textContent='Added to your cart.'};
 /* Drag the photograph: down puts it back on the wall, sideways goes to the next one */
 let g0=null,ax='',ate=false;
-v.addEventListener('pointerdown',e=>{ate=false;if(busy||e.button||!e.isPrimary||!(e.target.closest('#stage')||(innerWidth<900&&e.target.closest('#side'))))return;g0={x:e.clientX,y:e.clientY,t:e.timeStamp,on:e.target,id:e.pointerId};ax=''});
+v.addEventListener('pointerdown',e=>{ate=false;if(busy||root.classList.contains('zoomed')||e.button||!e.isPrimary||!(e.target.closest('#stage')||(innerWidth<900&&e.target.closest('#side'))))return;g0={x:e.clientX,y:e.clientY,t:e.timeStamp,on:e.target,id:e.pointerId};ax=''});
 v.addEventListener('pointermove',e=>{if(!g0||e.pointerId!==g0.id)return;const x=e.clientX-g0.x,y=e.clientY-g0.y;
  if(!ax){if(Math.hypot(x,y)<9)return;ax=Math.abs(x)>Math.abs(y)?'x':'y';ate=true;try{v.setPointerCapture(e.pointerId)}catch{}if(ax==='y'&&y>0)$('stage').classList.remove('lit')}
  if(still)return;if(ax==='x')return G.set(fr,{x:x*.6});
@@ -352,7 +356,7 @@ else if(!still){
  const move=e=>{if(!g)return;if(e.touches.length>1)return end();const t=e.touches[0],x=t.clientX-g.x,y=t.clientY-g.y;
   if(!g.on){if(y<-3||Math.abs(x)>Math.max(4,y*1.2)||!atTop())return off();if(y<3)return;if(!e.cancelable)return off();g.on=true;g.y=t.clientY}
   if(e.cancelable)e.preventDefault();d=200*(1-Math.exp(-Math.max(0,t.clientY-g.y)/240));show()};
- document.addEventListener('touchstart',e=>{if(busy||!atTop()||e.touches.length>1||document.querySelector('dialog[open]')||$('nav').classList.contains('on'))return off();g={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
+ document.addEventListener('touchstart',e=>{if(busy||!atTop()||e.touches.length>1||root.classList.contains('zoomed')||document.querySelector('dialog[open]')||$('nav').classList.contains('on'))return off();g={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
  /* iPhones only let a page hold back scrolling if it was already listening when the finger landed, so listen ahead of time, but only near the top */
  let on=false;const arm=()=>{const w=scrollY<60;if(w!==on){on=w;document[w?'addEventListener':'removeEventListener']('touchmove',move,{passive:false})}};arm();addEventListener('scroll',arm,{passive:true});
  document.addEventListener('touchend',()=>g&&end());document.addEventListener('touchcancel',()=>{if(g?.on){d=0;off();back()}else off()})}
@@ -361,11 +365,11 @@ else if(!still){
  const wall=$('grid'),tiles=[...wall.querySelectorAll('.tile')],lion=tiles.find(t=>t.dataset.k==='lion'),rest=tiles.filter(t=>t!==lion),clone=$('clone'),track=$('wall'),stick=track.querySelector('.stick');
  const bar=()=>document.querySelector('.bar').offsetHeight,mid=t=>[t.offsetLeft+t.offsetWidth/2,t.offsetTop+t.offsetHeight/2];
  let big,pad,tl;
- const fit=()=>{pad=innerWidth<760?3:6;track.style.setProperty('--sh',stick.offsetHeight+'px');big=Math.min(wall.offsetWidth-pad*2,innerHeight-bar()-wall.offsetTop-24);big=Math.max(big,lion.offsetWidth);clone.style.width=clone.style.height=big+'px'};
+ let pin=0;const fit=()=>{pad=innerWidth<760?3:6;track.style.setProperty('--sh',stick.offsetHeight+'px');big=Math.min(wall.offsetWidth-pad*2,innerHeight-bar()-wall.offsetTop-24);big=Math.max(big,lion.offsetWidth);clone.style.width=clone.style.height=big+'px';const ih=innerHeight;pin=innerWidth>=760&&ih>innerWidth*1.15?Math.max(bar(),Math.round(Math.min((ih-stick.offsetHeight)/2,ih-wall.offsetTop-big-24))):bar();track.style.setProperty('--pin',pin+'px')};
  fit();
  const [lx,ly]=mid(lion),far=t=>{const[a,b]=mid(t);return Math.hypot(a-lx,b-ly)};
  rest.sort((a,b)=>far(a)-far(b));
- tl=G.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:track,start:()=>'top '+(bar()-parseFloat(getComputedStyle(track).paddingTop)),end:()=>'+='+(track.offsetHeight-parseFloat(getComputedStyle(track).paddingTop)-stick.offsetHeight),scrub:.5,invalidateOnRefresh:true}});
+ tl=G.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:track,start:()=>'top '+((pin||bar())-parseFloat(getComputedStyle(track).paddingTop)),end:()=>'+='+(track.offsetHeight-parseFloat(getComputedStyle(track).paddingTop)-stick.offsetHeight),scrub:.5,invalidateOnRefresh:true}});
  ScrollTrigger.addEventListener('refreshInit',fit);
  G.set(clone,{visibility:'inherit'});G.set(lion,{visibility:'hidden'});
  tl.fromTo(clone,{x:()=>(wall.offsetWidth-big)/2,y:()=>pad,scale:1},{x:()=>lion.offsetLeft+pad,y:()=>lion.offsetTop+pad,scale:()=>(lion.offsetWidth-pad*2)/big,duration:4.2,ease:'power2.inOut',immediateRender:true},.8)
